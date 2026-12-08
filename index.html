@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Ulang Tahun, Audy Crista Pramesti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+    <canvas id="particles-canvas"></canvas>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand-btn" data-nav="home" aria-label="Kembali ke Beranda">
+        <span class="brand-heart" aria-hidden="true">♥</span>
+        <span class="brand-name">Audy Crista Pramesti</span>
+      </button>
+
+      <nav class="main-nav" aria-label="Indikator halaman">
+        <span class="nav-link is-active" data-step="home" aria-disabled="true">
+          <span class="nav-dot"></span>
+          Beranda
+        </span>
+        <span class="nav-link" data-step="galeri" aria-disabled="true">
+          <span class="nav-dot"></span>
+          Galeri Foto
+        </span>
+        <span class="nav-link" data-step="ucapan" aria-disabled="true">
+          <span class="nav-dot"></span>
+          Ucapan
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Multi-View Container -->
+  <main class="app-main">
+    <!-- VIEW 1: INDEX / HOME WITH LOVE BUTTON -->
+    <section id="view-home" class="view is-active" aria-labelledby="home-title">
+      <div class="hero-card">
+        <div class="hero-badge">
+          <span class="sparkle">✦</span>
+          <span>Hari Spesial • Selamat Ulang Tahun</span>
+          <span class="sparkle">✦</span>
+        </div>
+
+        <h1 id="home-title" class="hero-title">
+          Untuk Seseorang yang Paling Spesial
+        </h1>
+
+        <p class="hero-subtitle">
+          Semoga setiap detik di usia baru ini penuh dengan kebahagiaan, tawa,
+          dan hal-hal indah yang selalu menemanimu.
+        </p>
+
+        <!-- Centerpiece Love Button with Name "Audy Crista Pramesti" -->
+        <div class="love-stage">
+          <div class="love-rings" aria-hidden="true">
+            <span class="ring ring-1"></span>
+            <span class="ring ring-2"></span>
+          </div>
+
+          <button id="love-btn" class="love-button" type="button"
+            aria-label="Tombol Love untuk Audy Crista Pramesti, tekan untuk memutar musik dan melihat galeri foto">
+            <span class="love-heart-wrap" aria-hidden="true">
+              <svg class="love-heart-svg" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="heartGrad" x1="8" y1="6" x2="56" y2="54" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ff6b95" />
+                    <stop offset="55%" stop-color="#e11d5a" />
+                    <stop offset="100%" stop-color="#9f1239" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M32 54.5C32 54.5 5 37.8 5 18.8C5 10.2 11.7 3.5 20.1 3.5C25.1 3.5 29.5 5.9 32 9.6C34.5 5.9 38.9 3.5 43.9 3.5C52.3 3.5 59 10.2 59 18.8C59 37.8 32 54.5 32 54.5Z"
+                  fill="url(#heartGrad)" />
+                <path d="M17.5 12C13.8 13.4 11.5 16.9 11.5 20.8" stroke="rgba(255,255,255,0.55)" stroke-width="2.6"
+                  stroke-linecap="round" />
+              </svg>
+            </span>
+
+            <span class="love-label-group">
+              <span class="love-recipient">Audy Crista Pramesti</span>
+              <span class="love-cta">Ketuk Love untuk Memulai Kejutan &amp; Musik ♥</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: NEXT NAVIGATION — DYNAMIC CHANGING PHOTO GALLERY -->
+    <section id="view-galeri" class="view" aria-labelledby="gallery-title">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">Navigasi Selanjutnya • Galeri Kenangan</p>
+          <h2 id="gallery-title" class="section-title">
+            Potret Indah Untuk <span class="script-accent">Audy Crista Pramesti</span>
+          </h2>
+        </div>
+      </div>
+
+      <!-- Auto-Changing Main Photo Stage (Pure Automatic, No Buttons) -->
+      <div class="slideshow-container">
+        <div class="stage-frame effect-fade" id="stage-frame">
+          <div class="stage-photo-box" id="stage-photo-box">
+            <img id="stage-img" src="assets/photos/9.jpeg" alt="Kenangan indah" />
+            <div class="stage-vignette"></div>
+            <div class="stage-counter" id="stage-counter">01 / 04</div>
+          </div>
+
+          <div class="stage-caption-bar">
+            <div class="caption-text">
+              <span class="caption-tag" id="stage-tag">Momen Spesial</span>
+              <h3 class="caption-title" id="stage-title">Menyalakan Harapan Baru</h3>
+              <p class="caption-desc" id="stage-desc">Semoga setiap lilin yang menyala membawa doa baik yang
+                terkabulkan.</p>
+            </div>
+          </div>
+
+          <!-- Progress bar showing auto-change countdown -->
+          <div class="slide-progress-track" aria-hidden="true">
+            <div class="slide-progress-fill" id="slide-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Passive Indicator Dots -->
+      <div class="slide-dots" id="slide-dots" aria-hidden="true"></div>
+
+      <!-- Visual Divider -->
+      <div class="section-divider" aria-hidden="true">
+        <span>✦ ♥ ✦</span>
+      </div>
+
+      <!-- Polaroid Grid Preview (Separated Card Section) -->
+      <div class="polaroid-section">
+        <div class="polaroid-header">
+          <p class="section-eyebrow">Bingkai Kenangan</p>
+          <h3 class="polaroid-heading">Koleksi Polaroid</h3>
+          <p class="polaroid-subtitle">Ketuk salah satu polaroid untuk melihat foto lebih besar</p>
+        </div>
+        <div class="polaroid-grid" id="polaroid-grid"></div>
+      </div>
+
+        <!-- Left & Right Floating Page Navigation -->
+        <div class="view-side-nav" aria-label="Navigasi halaman">
+          <button class="side-nav-btn side-prev" data-nav="home" type="button" aria-label="Kembali ke Beranda">
+            <span class="side-nav-circle" aria-hidden="true">←</span>
+            <span class="side-nav-label">Beranda</span>
+          </button>
+          <button class="side-nav-btn side-next" data-nav="ucapan" type="button" aria-label="Lanjut ke Ucapan Spesial">
+            <span class="side-nav-circle" aria-hidden="true">→</span>
+            <span class="side-nav-label">Ucapan</span>
+          </button>
+        </div>
+    </section>
+
+    <!-- VIEW 3: BIRTHDAY WISHES & INTERACTIVE CAKE -->
+    <section id="view-ucapan" class="view" aria-labelledby="wishes-title">
+      <div class="wishes-layout">
+        <article class="letter-card">
+          <div class="wax-seal" aria-hidden="true">♥</div>
+          <p class="section-eyebrow">Surat Kecil Untukmu</p>
+          <h2 id="wishes-title" class="section-title">
+            Selamat Ulang Tahun, <span class="script-accent">Audy Crista Pramesti</span>
+          </h2>
+
+          <div class="letter-body" id="letter-body">
+            <p>
+              Di hari yang istimewa ini, terima kasih sudah hadir dan membawa begitu banyak
+              warna, kehangatan, dan senyuman yang tak ternilai.
+            </p>
+            <p>
+              Semoga langkahmu selalu dimudahkan, kesehatan dan kebahagiaan selalu
+              menyertaimu, dan semua impian indah yang sedang kamu perjuangkan bisa terwujud
+              satu per satu.
+            </p>
+            <p class="letter-sign">
+              Tetaplah bersinar seperti dirimu sendiri. 🤍
+            </p>
+          </div>
+        </article>
+
+        <aside class="cake-card">
+          <p class="cake-label">Make a Wish</p>
+          <div class="cake-illustration" id="cake-illustration">
+            <div class="candles">
+              <div class="candle">
+                <div class="flame" id="flame-1"></div>
+              </div>
+              <div class="candle">
+                <div class="flame" id="flame-2"></div>
+              </div>
+              <div class="candle">
+                <div class="flame" id="flame-3"></div>
+              </div>
+            </div>
+            <div class="cake-top-icing"></div>
+            <div class="cake-body"></div>
+            <div class="cake-plate"></div>
+          </div>
+
+          <p class="wish-status" id="wish-status">
+            Pejamkan mata sejenak, panjatkan harapanmu, lalu tiup lilinnya!
+          </p>
+
+          <button id="blow-candle-btn" class="primary-action-btn" type="button">
+            ✨ Tiup Lilin &amp; Buat Harapan
+          </button>
+        </aside>
+      </div>
+
+        <!-- Left & Right Floating Page Navigation -->
+        <div class="view-side-nav" aria-label="Navigasi halaman">
+          <button class="side-nav-btn side-prev" data-nav="galeri" type="button" aria-label="Kembali ke Galeri Foto">
+            <span class="side-nav-circle" aria-hidden="true">←</span>
+            <span class="side-nav-label">Galeri</span>
+          </button>
+          <button class="side-nav-btn side-next" data-nav="home" type="button" aria-label="Kembali ke Awal">
+            <span class="side-nav-circle" aria-hidden="true">↺</span>
+            <span class="side-nav-label">Awal</span>
+          </button>
+        </div>
+    </section>
+  </main>
+
+  <!-- Persistent Floating Music Player -->
+  <aside class="music-dock" aria-label="Pemutar musik ulang tahun">
+    <button id="music-play-btn" class="music-play-btn" type="button" aria-label="Putar atau jeda musik">
+      <svg id="icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+      </svg>
+      <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+        <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+        <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+      </svg>
+    </button>
+
+    <div class="music-info">
+      <div class="music-title-row">
+        <span class="music-title" id="music-track-title">Melodi Ulang Tahun (Music Box)</span>
+        <div class="equalizer" id="equalizer" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <span class="music-subtitle" id="music-track-sub">Ketuk Play atau tombol Love untuk memutar</span>
+    </div>
+
+    <div class="music-actions">
+      <label class="music-upload-btn" for="audio-file-input" title="Pilih file musik MP3/WAV dari perangkat">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <span class="hide-sm">Pilih Lagu</span>
+      </label>
+      <input type="file" id="audio-file-input" accept="audio/*" class="sr-only" />
+    </div>
+  </aside>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+    <div class="modal-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button id="lightbox-close" class="modal-close" type="button" aria-label="Tutup pratinjau">✕</button>
+      <img id="lightbox-img" src="" alt="Foto ukuran penuh" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
