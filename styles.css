@@ -52,13 +52,74 @@ body {
   display: none !important;
 }
 
-/* Ambient Background */
+/* Ambient Background & Auto-Changing Photo Slideshow */
 .ambient-bg {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
+}
+
+.bg-slideshow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.bg-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 1.3s ease-in-out, transform 7s ease-out;
+  will-change: opacity, transform;
+}
+
+.bg-slide.is-visible {
+  opacity: 0.42;
+  transform: scale(1);
+}
+
+body.view-is-galeri .bg-slide.is-visible {
+  opacity: 0.58;
+}
+
+.bg-slideshow-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 249, 246, 0.72) 0%,
+    rgba(253, 238, 242, 0.56) 55%,
+    rgba(248, 229, 235, 0.74) 100%
+  );
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.bg-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--rose-deep);
+}
+
+.bg-status-pill .pulse-dot {
+  background: var(--rose-primary);
+  box-shadow: 0 0 0 4px rgba(217, 38, 98, 0.18);
 }
 
 .glow {

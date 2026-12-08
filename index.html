@@ -14,8 +14,13 @@
 </head>
 
 <body>
-  <!-- Ambient Background Layers -->
+  <!-- Ambient Background Layers (Auto-Changing Photo Background) -->
   <div class="ambient-bg" aria-hidden="true">
+    <div class="bg-slideshow" id="bg-slideshow">
+      <img class="bg-slide is-visible" id="bg-slide-a" src="assets/photos/9.jpeg" alt="" />
+      <img class="bg-slide" id="bg-slide-b" src="assets/photos/foto-5.jpg" alt="" />
+      <div class="bg-slideshow-veil"></div>
+    </div>
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
     <div class="glow glow-3"></div>
@@ -109,7 +114,7 @@
       </div>
     </section>
 
-    <!-- VIEW 2: NEXT NAVIGATION — DYNAMIC CHANGING PHOTO GALLERY -->
+    <!-- VIEW 2: NEXT NAVIGATION — POLAROID GALLERY OVER CHANGING PHOTO BACKGROUND -->
     <section id="view-galeri" class="view" aria-labelledby="gallery-title">
       <div class="section-header">
         <div>
@@ -117,43 +122,14 @@
           <h2 id="gallery-title" class="section-title">
             Potret Indah Untuk <span class="script-accent">Audy Crista Pramesti</span>
           </h2>
+          <p class="bg-status-pill" id="bg-status-pill">
+            <span class="pulse-dot"></span>
+            <span id="bg-caption-text">Latar: Senyum Manis Audy (01 / 04)</span>
+          </p>
         </div>
       </div>
 
-      <!-- Auto-Changing Main Photo Stage (Pure Automatic, No Buttons) -->
-      <div class="slideshow-container">
-        <div class="stage-frame effect-fade" id="stage-frame">
-          <div class="stage-photo-box" id="stage-photo-box">
-            <img id="stage-img" src="assets/photos/9.jpeg" alt="Kenangan indah" />
-            <div class="stage-vignette"></div>
-            <div class="stage-counter" id="stage-counter">01 / 04</div>
-          </div>
-
-          <div class="stage-caption-bar">
-            <div class="caption-text">
-              <span class="caption-tag" id="stage-tag">Momen Spesial</span>
-              <h3 class="caption-title" id="stage-title">Menyalakan Harapan Baru</h3>
-              <p class="caption-desc" id="stage-desc">Semoga setiap lilin yang menyala membawa doa baik yang
-                terkabulkan.</p>
-            </div>
-          </div>
-
-          <!-- Progress bar showing auto-change countdown -->
-          <div class="slide-progress-track" aria-hidden="true">
-            <div class="slide-progress-fill" id="slide-progress-fill"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Passive Indicator Dots -->
-      <div class="slide-dots" id="slide-dots" aria-hidden="true"></div>
-
-      <!-- Visual Divider -->
-      <div class="section-divider" aria-hidden="true">
-        <span>✦ ♥ ✦</span>
-      </div>
-
-      <!-- Polaroid Grid Preview (Separated Card Section) -->
+      <!-- Polaroid Grid Preview (Standalone Prints over Changing Photo Background) -->
       <div class="polaroid-section">
         <div class="polaroid-header">
           <p class="section-eyebrow">Bingkai Kenangan</p>
@@ -163,17 +139,17 @@
         <div class="polaroid-grid" id="polaroid-grid"></div>
       </div>
 
-        <!-- Left & Right Floating Page Navigation -->
-        <div class="view-side-nav" aria-label="Navigasi halaman">
-          <button class="side-nav-btn side-prev" data-nav="home" type="button" aria-label="Kembali ke Beranda">
-            <span class="side-nav-circle" aria-hidden="true">←</span>
-            <span class="side-nav-label">Beranda</span>
-          </button>
-          <button class="side-nav-btn side-next" data-nav="ucapan" type="button" aria-label="Lanjut ke Ucapan Spesial">
-            <span class="side-nav-circle" aria-hidden="true">→</span>
-            <span class="side-nav-label">Ucapan</span>
-          </button>
-        </div>
+      <!-- Left & Right Floating Page Navigation -->
+      <div class="view-side-nav" aria-label="Navigasi halaman">
+        <button class="side-nav-btn side-prev" data-nav="home" type="button" aria-label="Kembali ke Beranda">
+          <span class="side-nav-circle" aria-hidden="true">←</span>
+          <span class="side-nav-label">Beranda</span>
+        </button>
+        <button class="side-nav-btn side-next" data-nav="ucapan" type="button" aria-label="Lanjut ke Ucapan Spesial">
+          <span class="side-nav-circle" aria-hidden="true">→</span>
+          <span class="side-nav-label">Ucapan</span>
+        </button>
+      </div>
     </section>
 
     <!-- VIEW 3: BIRTHDAY WISHES & POPUP CANDLE TRIGGER -->

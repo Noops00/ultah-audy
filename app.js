@@ -78,14 +78,9 @@ const views = {
 const navButtons = document.querySelectorAll("[data-nav]");
 const loveBtn = document.getElementById("love-btn");
 
-const stageFrame = document.getElementById("stage-frame");
-const stageImg = document.getElementById("stage-img");
-const stageCounter = document.getElementById("stage-counter");
-const stageTag = document.getElementById("stage-tag");
-const stageTitle = document.getElementById("stage-title");
-const stageDesc = document.getElementById("stage-desc");
-const slideProgressFill = document.getElementById("slide-progress-fill");
-const slideDots = document.getElementById("slide-dots");
+const bgSlideA = document.getElementById("bg-slide-a");
+const bgSlideB = document.getElementById("bg-slide-b");
+const bgCaptionText = document.getElementById("bg-caption-text");
 const polaroidGrid = document.getElementById("polaroid-grid");
 
 const lightboxModal = document.getElementById("lightbox-modal");
@@ -121,6 +116,9 @@ function navigateTo(viewName) {
   if (!views[viewName]) return;
   state.currentView = viewName;
 
+  document.body.classList.remove("view-is-home", "view-is-galeri", "view-is-ucapan");
+  document.body.classList.add(`view-is-${viewName}`);
+
   Object.entries(views).forEach(([key, el]) => {
     el.classList.toggle("is-active", key === viewName);
   });
@@ -130,12 +128,6 @@ function navigateTo(viewName) {
   });
 
   window.scrollTo({ top: 0, behavior: "smooth" });
-
-  if (viewName === "galeri") {
-    restartAutoSlideshow();
-  } else {
-    stopProgressLoop();
-  }
 }
 
 navButtons.forEach((btn) => {
@@ -182,20 +174,15 @@ function spawnHeartBurst(x, y, count = 14) {
 }
 
 // ==========================================
-// 3. DYNAMIC AUTO-CHANGING PHOTO GALLERY
+// 3. AUTO-CHANGING BACKGROUND PHOTOS & POLAROID GRID
 // ==========================================
 function pad2(n) {
   return String(n).padStart(2, "0");
 }
 
-function renderGalleryCollections() {
-  slideDots.innerHTML = "";
-  state.photos.forEach((_, idx) => {
-    const dot = document.createElement("span");
-    dot.className = `slide-dot ${idx === state.slideIndex ? "is-active" : ""}`;
-    slideDots.appendChild(dot);
-  });
+let activeBgLayer = "a";
 
+function renderPolaroids() {
   polaroidGrid.innerHTML = "";
   POLAROID_PHOTOS.forEach((photo) => {
     const card = document.createElement("button");
@@ -213,76 +200,50 @@ function renderGalleryCollections() {
   });
 }
 
-function updateActiveSlideUI() {
+function showBackgroundPhoto(index) {
   const total = state.photos.length;
+  state.slideIndex = ((index % total) + total) % total;
   const current = state.photos[state.slideIndex];
   if (!current) return;
 
-  stageFrame.classList.add("is-transitioning");
+  const incoming = activeBgLayer === "a" ? bgSlideB : bgSlideA;
+  const outgoing = activeBgLayer === "a" ? bgSlideA : bgSlideB;
 
-  setTimeout(() => {
-    stageImg.src = current.src;
-    stageImg.alt = current.title;
-    stageCounter.textContent = `${pad2(state.slideIndex + 1)} / ${pad2(total)}`;
-    stageTag.textContent = current.tag;
-    stageTitle.textContent = current.title;
-    stageDesc.textContent = current.desc;
+  const swapLayers = () => {
+    incoming.onload = null;
+    requestAnimationFrame(() => {
+      incoming.classList.add("is-visible");
+      outgoing.classList.remove("is-visible");
+    });
+  };
 
-    stageFrame.classList.remove("is-transitioning");
-  }, 220);
-
-  document.querySelectorAll(".slide-dot").forEach((el, i) => {
-    el.classList.toggle("is-active", i === state.slideIndex);
-  });
-}
-
-function goToSlide(index) {
-  const total = state.photos.length;
-  state.slideIndex = ((index % total) + total) % total;
-  updateActiveSlideUI();
-  restartAutoSlideshow();
-}
-
-function nextSlide() {
-  goToSlide(state.slideIndex + 1);
-}
-
-function stopProgressLoop() {
-  if (state.slideTimer) {
-    clearTimeout(state.slideTimer);
-    state.slideTimer = null;
+  incoming.src = current.src;
+  if (incoming.complete) {
+    swapLayers();
+  } else {
+    incoming.onload = swapLayers;
   }
-  if (state.progressRaf) {
-    cancelAnimationFrame(state.progressRaf);
-    state.progressRaf = null;
+
+  activeBgLayer = activeBgLayer === "a" ? "b" : "a";
+
+  if (bgCaptionText) {
+    bgCaptionText.textContent = `Latar: ${current.title} (${pad2(state.slideIndex + 1)} / ${pad2(total)})`;
   }
 }
 
-function restartAutoSlideshow() {
-  stopProgressLoop();
-  slideProgressFill.style.width = "0%";
-
-  if (!state.autoPlay || state.currentView !== "galeri") return;
-
-  state.slideStartTime = performance.now();
-
-  function tickProgress(now) {
-    const elapsed = now - state.slideStartTime;
-    const ratio = Math.min(1, elapsed / state.slideIntervalMs);
-    slideProgressFill.style.width = `${ratio * 100}%`;
-    if (ratio < 1 && state.autoPlay && state.currentView === "galeri") {
-      state.progressRaf = requestAnimationFrame(tickProgress);
-    }
+function startBackgroundSlideshow() {
+  if (state.slideTimer) clearInterval(state.slideTimer);
+  const first = state.photos[0];
+  if (first && bgCaptionText) {
+    bgCaptionText.textContent = `Latar: ${first.title} (01 / ${pad2(state.photos.length)})`;
   }
-
-  state.progressRaf = requestAnimationFrame(tickProgress);
-  state.slideTimer = setTimeout(() => {
-    nextSlide();
+  state.slideTimer = setInterval(() => {
+    showBackgroundPhoto(state.slideIndex + 1);
   }, state.slideIntervalMs);
 }
 
 // Lightbox
-function openLightbox(photo = state.photos[state.slideIndex]) {
+function openLightbox(photo = POLAROID_PHOTOS[0]) {
   if (!photo) return;
   lightboxImg.src = photo.src;
   lightboxCaption.textContent = `${photo.title} — ${photo.desc}`;
@@ -611,7 +572,8 @@ document.addEventListener("keydown", (e) => {
 });
 
 // Initialize
-renderGalleryCollections();
-updateActiveSlideUI();
+document.body.classList.add("view-is-home");
+renderPolaroids();
+startBackgroundSlideshow();
 initParticles();
 musicEngine.initAutoStart();
