@@ -176,9 +176,9 @@
         </div>
     </section>
 
-    <!-- VIEW 3: BIRTHDAY WISHES & INTERACTIVE CAKE -->
+    <!-- VIEW 3: BIRTHDAY WISHES & POPUP CANDLE TRIGGER -->
     <section id="view-ucapan" class="view" aria-labelledby="wishes-title">
-      <div class="wishes-layout">
+      <div class="wishes-layout wishes-single">
         <article class="letter-card">
           <div class="wax-seal" aria-hidden="true">♥</div>
           <p class="section-eyebrow">Surat Kecil Untukmu</p>
@@ -200,48 +200,26 @@
               Tetaplah bersinar seperti dirimu sendiri. 🤍
             </p>
           </div>
-        </article>
 
-        <aside class="cake-card">
-          <p class="cake-label">Make a Wish</p>
-          <div class="cake-illustration" id="cake-illustration">
-            <div class="candles">
-              <div class="candle">
-                <div class="flame" id="flame-1"></div>
-              </div>
-              <div class="candle">
-                <div class="flame" id="flame-2"></div>
-              </div>
-              <div class="candle">
-                <div class="flame" id="flame-3"></div>
-              </div>
-            </div>
-            <div class="cake-top-icing"></div>
-            <div class="cake-body"></div>
-            <div class="cake-plate"></div>
+          <div class="letter-wish-action">
+            <button id="open-candle-popup-btn" class="primary-action-btn candle-trigger-btn" type="button">
+              🎂 Buka Kue &amp; Tiup Lilin Harapan
+            </button>
           </div>
-
-          <p class="wish-status" id="wish-status">
-            Pejamkan mata sejenak, panjatkan harapanmu, lalu tiup lilinnya!
-          </p>
-
-          <button id="blow-candle-btn" class="primary-action-btn" type="button">
-            ✨ Tiup Lilin &amp; Buat Harapan
-          </button>
-        </aside>
+        </article>
       </div>
 
-        <!-- Left & Right Floating Page Navigation -->
-        <div class="view-side-nav" aria-label="Navigasi halaman">
-          <button class="side-nav-btn side-prev" data-nav="galeri" type="button" aria-label="Kembali ke Galeri Foto">
-            <span class="side-nav-circle" aria-hidden="true">←</span>
-            <span class="side-nav-label">Galeri</span>
-          </button>
-          <button class="side-nav-btn side-next" data-nav="home" type="button" aria-label="Kembali ke Awal">
-            <span class="side-nav-circle" aria-hidden="true">↺</span>
-            <span class="side-nav-label">Awal</span>
-          </button>
-        </div>
+      <!-- Left & Right Floating Page Navigation -->
+      <div class="view-side-nav" aria-label="Navigasi halaman">
+        <button class="side-nav-btn side-prev" data-nav="galeri" type="button" aria-label="Kembali ke Galeri Foto">
+          <span class="side-nav-circle" aria-hidden="true">←</span>
+          <span class="side-nav-label">Galeri</span>
+        </button>
+        <button class="side-nav-btn side-next" data-nav="home" type="button" aria-label="Kembali ke Awal">
+          <span class="side-nav-circle" aria-hidden="true">↺</span>
+          <span class="side-nav-label">Awal</span>
+        </button>
+      </div>
     </section>
   </main>
 
@@ -288,6 +266,54 @@
       <button id="lightbox-close" class="modal-close" type="button" aria-label="Tutup pratinjau">✕</button>
       <img id="lightbox-img" src="" alt="Foto ukuran penuh" />
       <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Centered Birthday Candle Pop-Up Modal -->
+  <div id="candle-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="candle-modal-title">
+    <div class="modal-backdrop" id="candle-backdrop"></div>
+    <div class="candle-popup-card">
+      <button id="candle-close" class="modal-close" type="button" aria-label="Tutup pop-up lilin">✕</button>
+
+      <div class="popup-sparkles" aria-hidden="true">
+        <span>✦</span><span>✨</span><span>♥</span><span>✦</span>
+      </div>
+
+      <p class="section-eyebrow">Kejutan Terakhir</p>
+      <h3 id="candle-modal-title" class="cake-label">Make a Wish, Audy!</h3>
+
+      <div class="cake-stage">
+        <div class="cake-aura" id="cake-aura" aria-hidden="true"></div>
+        <div class="cake-illustration cake-popup-illustration" id="cake-illustration">
+          <div class="candles">
+            <div class="candle">
+              <div class="flame" id="flame-1"></div>
+              <div class="smoke" id="smoke-1"></div>
+            </div>
+            <div class="candle">
+              <div class="flame" id="flame-2"></div>
+              <div class="smoke" id="smoke-2"></div>
+            </div>
+            <div class="candle">
+              <div class="flame" id="flame-3"></div>
+              <div class="smoke" id="smoke-3"></div>
+            </div>
+          </div>
+          <div class="cake-top-icing"></div>
+          <div class="cake-body"></div>
+          <div class="cake-plate"></div>
+        </div>
+      </div>
+
+      <p class="wish-status" id="wish-status">
+        Pejamkan mata sejenak, panjatkan harapan terbaikmu, lalu tiup lilinnya!
+      </p>
+
+      <div class="candle-popup-actions">
+        <button id="blow-candle-btn" class="primary-action-btn" type="button">
+          ✨ Tiup Lilin &amp; Buat Harapan
+        </button>
+      </div>
     </div>
   </div>
 

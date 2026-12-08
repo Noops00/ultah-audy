@@ -95,11 +95,21 @@ const lightboxClose = document.getElementById("lightbox-close");
 const lightboxBackdrop = document.getElementById("lightbox-backdrop");
 
 const blowCandleBtn = document.getElementById("blow-candle-btn");
+const openCandlePopupBtn = document.getElementById("open-candle-popup-btn");
+const candleModal = document.getElementById("candle-modal");
+const candleBackdrop = document.getElementById("candle-backdrop");
+const candleClose = document.getElementById("candle-close");
+const cakeAura = document.getElementById("cake-aura");
 const wishStatus = document.getElementById("wish-status");
 const flames = [
   document.getElementById("flame-1"),
   document.getElementById("flame-2"),
   document.getElementById("flame-3")
+];
+const smokes = [
+  document.getElementById("smoke-1"),
+  document.getElementById("smoke-2"),
+  document.getElementById("smoke-3")
 ];
 
 const toastEl = document.getElementById("toast");
@@ -287,22 +297,42 @@ lightboxClose.addEventListener("click", closeLightbox);
 lightboxBackdrop.addEventListener("click", closeLightbox);
 
 // ==========================================
-// 4. INTERACTIVE BIRTHDAY CANDLES
+// 4. CENTERED BIRTHDAY CANDLES POP-UP
 // ==========================================
+function openCandleModal() {
+  candleModal.classList.remove("hidden");
+}
+
+function closeCandleModal() {
+  candleModal.classList.add("hidden");
+}
+
+openCandlePopupBtn.addEventListener("click", openCandleModal);
+candleClose.addEventListener("click", closeCandleModal);
+candleBackdrop.addEventListener("click", closeCandleModal);
+
 blowCandleBtn.addEventListener("click", () => {
   if (!state.candlesBlown) {
     state.candlesBlown = true;
     flames.forEach((f) => f.classList.add("is-out"));
+    smokes.forEach((s) => {
+      s.classList.remove("is-rising");
+      void s.offsetWidth;
+      s.classList.add("is-rising");
+    });
+    cakeAura.classList.add("is-out");
     wishStatus.textContent = "Hore! Lilin telah ditiup. Semoga semua harapan indahmu terkabul, Audy! 🎉";
     blowCandleBtn.textContent = "🕯️ Nyalakan Lilin Lagi";
 
     const rect = blowCandleBtn.getBoundingClientRect();
-    spawnHeartBurst(rect.left + rect.width / 2, rect.top, 20);
+    spawnHeartBurst(rect.left + rect.width / 2, rect.top, 22);
     showToast("Selamat Ulang Tahun, Audy Crista Pramesti! 🎂");
   } else {
     state.candlesBlown = false;
     flames.forEach((f) => f.classList.remove("is-out"));
-    wishStatus.textContent = "Pejamkan mata sejenak, panjatkan harapanmu, lalu tiup lilinnya!";
+    smokes.forEach((s) => s.classList.remove("is-rising"));
+    cakeAura.classList.remove("is-out");
+    wishStatus.textContent = "Pejamkan mata sejenak, panjatkan harapan terbaikmu, lalu tiup lilinnya!";
     blowCandleBtn.textContent = "✨ Tiup Lilin & Buat Harapan";
   }
 });
@@ -320,6 +350,7 @@ const audioFileInput = document.getElementById("audio-file-input");
 
 const musicEngine = (() => {
   let isPlaying = false;
+  let userPaused = false;
   let mode = "musicbox"; // "musicbox" | "audio"
   let audioEl = new Audio();
   audioEl.loop = true;
@@ -337,18 +368,16 @@ const musicEngine = (() => {
     [698.46, 0.75], [698.46, 0.25], [659.25, 1], [523.25, 1], [587.33, 1], [523.25, 2.5]
   ];
 
-  function ensureContext() {
+  function createContextIfNeeded() {
     if (!ctx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       ctx = new AudioCtx();
     }
-    if (ctx.state === "suspended") {
-      ctx.resume();
-    }
+    return ctx;
   }
 
   function playBellNote(freq, durationSec) {
-    if (!ctx) return;
+    if (!ctx || ctx.state !== "running") return;
     const now = ctx.currentTime;
 
     const osc = ctx.createOscillator();
@@ -383,6 +412,7 @@ const musicEngine = (() => {
 
   function scheduleNextNote() {
     if (!isPlaying || mode !== "musicbox") return;
+    if (!ctx || ctx.state !== "running") return;
     const [freq, beats] = SONG[noteStep % SONG.length];
     const ms = beats * TEMPO_MS;
     playBellNote(freq, (ms / 1000) * 1.15);
@@ -397,28 +427,54 @@ const musicEngine = (() => {
 
     if (mode === "musicbox") {
       musicTrackTitle.textContent = "Melodi Ulang Tahun (Music Box)";
-      musicTrackSub.textContent = isPlaying ? "Sedang diputar • Untuk Audy" : "Dijeda • Ketuk Play untuk lanjut";
+      musicTrackSub.textContent = isPlaying
+        ? "Sedang diputar • Untuk Audy"
+        : "Ketuk layar di mana saja untuk memutar";
     } else {
       musicTrackSub.textContent = isPlaying ? "Sedang diputar • Lagu Pilihanmu" : "Dijeda • Ketuk Play untuk lanjut";
     }
   }
 
+  function beginPlaybackLoop() {
+    if (melodyTimer) {
+      clearTimeout(melodyTimer);
+      melodyTimer = null;
+    }
+    scheduleNextNote();
+  }
+
+  let cleanupUnlock = null;
+
   function start() {
-    if (isPlaying) return;
-    isPlaying = true;
+    userPaused = false;
+    if (isPlaying && mode === "musicbox" && ctx && ctx.state === "running") return;
+
     if (mode === "musicbox") {
-      ensureContext();
-      scheduleNextNote();
+      const audioCtx = createContextIfNeeded();
+      audioCtx.resume().then(() => {
+        if (userPaused) return;
+        if (audioCtx.state === "running") {
+          isPlaying = true;
+          if (cleanupUnlock) {
+            cleanupUnlock();
+            cleanupUnlock = null;
+          }
+          updatePlayerUI();
+          beginPlaybackLoop();
+        }
+      }).catch(() => {});
     } else {
+      isPlaying = true;
+      updatePlayerUI();
       audioEl.play().catch(() => {
         isPlaying = false;
         updatePlayerUI();
       });
     }
-    updatePlayerUI();
   }
 
   function pause() {
+    userPaused = true;
     isPlaying = false;
     if (melodyTimer) {
       clearTimeout(melodyTimer);
@@ -437,6 +493,7 @@ const musicEngine = (() => {
 
   function loadCustomAudio(file) {
     pause();
+    userPaused = false;
     const url = URL.createObjectURL(file);
     audioEl.src = url;
     mode = "audio";
@@ -446,12 +503,31 @@ const musicEngine = (() => {
 
   function useMusicBox() {
     pause();
+    userPaused = false;
     mode = "musicbox";
     noteStep = 0;
     start();
   }
 
-  return { start, pause, toggle, loadCustomAudio, useMusicBox };
+  function initAutoStart() {
+    // Attempt immediate autoplay on load
+    start();
+
+    // If browser blocks autoplay before first gesture, unlock on the very first interaction anywhere
+    const unlockEvents = ["pointerdown", "touchstart", "keydown", "click"];
+    const handleFirstGesture = (e) => {
+      if (e.target && e.target.closest && e.target.closest("#music-play-btn")) return;
+      if (!userPaused && !isPlaying) {
+        start();
+      }
+    };
+    cleanupUnlock = () => {
+      unlockEvents.forEach((evt) => window.removeEventListener(evt, handleFirstGesture, true));
+    };
+    unlockEvents.forEach((evt) => window.addEventListener(evt, handleFirstGesture, true));
+  }
+
+  return { start, pause, toggle, loadCustomAudio, useMusicBox, initAutoStart };
 })();
 
 musicPlayBtn.addEventListener("click", () => musicEngine.toggle());
@@ -526,10 +602,11 @@ function showToast(msg) {
   }, 2800);
 }
 
-// Keyboard support for lightbox
+// Keyboard support for lightbox & candle popup
 document.addEventListener("keydown", (e) => {
-  if (!lightboxModal.classList.contains("hidden") && e.key === "Escape") {
-    closeLightbox();
+  if (e.key === "Escape") {
+    if (!lightboxModal.classList.contains("hidden")) closeLightbox();
+    if (!candleModal.classList.contains("hidden")) closeCandleModal();
   }
 });
 
@@ -537,3 +614,4 @@ document.addEventListener("keydown", (e) => {
 renderGalleryCollections();
 updateActiveSlideUI();
 initParticles();
+musicEngine.initAutoStart();

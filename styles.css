@@ -909,7 +909,7 @@ body {
   color: var(--rose-primary);
 }
 
-/* VIEW 3: UCAPAN & CAKE */
+/* VIEW 3: UCAPAN & CAKE POPUP */
 .wishes-layout {
   display: grid;
   grid-template-columns: 1.25fr 0.95fr;
@@ -917,14 +917,32 @@ body {
   align-items: stretch;
 }
 
-.letter-card,
-.cake-card {
+.wishes-layout.wishes-single {
+  grid-template-columns: 1fr;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.letter-card {
   background: var(--surface-strong);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 34px 30px;
+  padding: 38px 34px;
   box-shadow: var(--shadow-soft);
   position: relative;
+}
+
+.letter-wish-action {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px dashed rgba(190, 62, 102, 0.2);
+  display: flex;
+  justify-content: center;
+}
+
+.candle-trigger-btn {
+  padding: 14px 28px;
+  font-size: 0.98rem;
 }
 
 .wax-seal {
@@ -957,43 +975,92 @@ body {
   color: var(--rose-deep);
 }
 
-.cake-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+.cake-label {
+  margin: 4px 0 14px;
+  font-family: var(--font-script);
+  font-size: 2.1rem;
+  color: var(--rose-deep);
 }
 
-.cake-label {
-  margin: 0 0 18px;
-  font-family: var(--font-script);
-  font-size: 1.8rem;
-  color: var(--rose-deep);
+/* Centered Birthday Candle Pop-Up Card */
+.candle-popup-card {
+  position: relative;
+  z-index: 2;
+  width: min(440px, 92vw);
+  padding: 34px 28px 30px;
+  border-radius: 30px;
+  background: linear-gradient(165deg, #fffdfd 0%, #fff2f6 55%, #fde5ee 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 28px 70px rgba(157, 23, 77, 0.34),
+    0 0 0 1px rgba(217, 38, 98, 0.14);
+  text-align: center;
+  animation: popupSpring 0.45s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+  overflow: hidden;
+}
+
+.popup-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.popup-sparkles span {
+  position: absolute;
+  color: var(--gold);
+  opacity: 0.65;
+  animation: floatSlow 3.4s ease-in-out infinite alternate;
+}
+
+.popup-sparkles span:nth-child(1) { top: 22px; left: 26px; font-size: 1rem; }
+.popup-sparkles span:nth-child(2) { top: 68px; right: 34px; font-size: 1.15rem; animation-delay: 0.6s; }
+.popup-sparkles span:nth-child(3) { bottom: 72px; left: 28px; color: var(--rose-soft); font-size: 1rem; animation-delay: 1.1s; }
+.popup-sparkles span:nth-child(4) { bottom: 26px; right: 30px; font-size: 0.9rem; animation-delay: 1.5s; }
+
+.cake-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0 18px;
+}
+
+.cake-aura {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.32) 0%, rgba(244, 114, 182, 0.15) 45%, transparent 72%);
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.cake-aura.is-out {
+  opacity: 0.2;
 }
 
 /* CSS Birthday Cake */
 .cake-illustration {
   position: relative;
-  width: 170px;
-  height: 150px;
+  width: 190px;
+  height: 162px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  margin-bottom: 18px;
+  z-index: 1;
 }
 
 .candles {
   display: flex;
-  gap: 18px;
+  gap: 20px;
   margin-bottom: -2px;
   z-index: 2;
 }
 
 .candle {
-  width: 10px;
-  height: 36px;
+  width: 11px;
+  height: 40px;
   border-radius: 4px;
   background: repeating-linear-gradient(45deg, #fff, #fff 5px, #f9a8d4 5px, #f9a8d4 10px);
   position: relative;
@@ -1002,14 +1069,14 @@ body {
 
 .flame {
   position: absolute;
-  top: -17px;
+  top: -19px;
   left: 50%;
   transform: translateX(-50%);
-  width: 12px;
-  height: 17px;
+  width: 13px;
+  height: 19px;
   background: radial-gradient(circle at 50% 70%, #fff7ae 0%, #fbbf24 55%, #f97316 100%);
   border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-  box-shadow: 0 0 14px rgba(251, 191, 36, 0.9);
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.95);
   animation: flicker 0.9s ease-in-out infinite alternate;
   transition: opacity 0.4s ease, transform 0.4s ease;
 }
@@ -1019,9 +1086,25 @@ body {
   transform: translateX(-50%) scale(0.2);
 }
 
+.smoke {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(160, 140, 150, 0.45);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.smoke.is-rising {
+  animation: smokeRise 1.3s ease-out forwards;
+}
+
 .cake-top-icing {
-  width: 124px;
-  height: 22px;
+  width: 136px;
+  height: 24px;
   background: #fff0f5;
   border-radius: 14px 14px 8px 8px;
   border: 2px solid #fbcfe8;
@@ -1029,27 +1112,33 @@ body {
 }
 
 .cake-body {
-  width: 120px;
-  height: 54px;
+  width: 132px;
+  height: 58px;
   background: linear-gradient(180deg, #f472b6 0%, #db2777 100%);
-  border-radius: 0 0 14px 14px;
+  border-radius: 0 0 16px 16px;
   margin-top: -6px;
+  box-shadow: inset 0 -6px 12px rgba(157, 23, 77, 0.25);
 }
 
 .cake-plate {
-  width: 158px;
-  height: 12px;
+  width: 174px;
+  height: 13px;
   background: #e2e8f0;
   border-radius: 999px;
   margin-top: 2px;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
 }
 
 .wish-status {
-  margin: 0 0 18px;
-  font-size: 0.9rem;
+  margin: 0 0 20px;
+  font-size: 0.94rem;
   color: var(--text-muted);
-  line-height: 1.5;
+  line-height: 1.55;
+}
+
+.candle-popup-actions {
+  display: flex;
+  justify-content: center;
 }
 
 /* Floating Music Dock */
@@ -1347,6 +1436,30 @@ body {
   100% {
     opacity: 0;
     transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.3) rotate(var(--rot));
+  }
+}
+
+@keyframes popupSpring {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0.75;
+    transform: translate(-50%, 0) scale(0.7);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -34px) scale(2.2);
   }
 }
 
