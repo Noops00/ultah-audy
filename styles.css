@@ -993,6 +993,33 @@ body.view-is-galeri .bg-slide.is-visible {
   position: relative;
 }
 
+.special-wish-card {
+  text-align: center;
+}
+
+.special-wish-card .letter-body {
+  max-width: 580px;
+  margin-inline: auto;
+}
+
+.wish-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.wish-badge {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(217, 38, 98, 0.08);
+  border: 1px solid rgba(217, 38, 98, 0.16);
+  color: var(--rose-deep);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
 .letter-wish-action {
   margin-top: 28px;
   padding-top: 22px;
